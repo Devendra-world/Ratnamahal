@@ -1,0 +1,84 @@
+# RatnaMahal Jewellery - InfinityFree Compatible Apache Configuration
+DirectoryIndex index.php index.html
+Options -Indexes
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Prevent direct web access to sensitive configuration, database, and include files
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Optional HTTPS Redirect (Uncomment the 2 lines below after installing SSL in InfinityFree;
+    # replace ratnamahal.site.je with your custom domain if different so redirects never depend on HTTP_HOST)
+    # RewriteCond %{HTTPS} !=on
+    # RewriteRule ^ https://ratnamahal.site.je%{REQUEST_URI} [L,R=301]
+
+    # Serve clean dynamic XML sitemap and robots.txt with absolute live Sitemap URL
+    # (Delete any manually uploaded static sitemap.xml in htdocs/ to keep search indexing clean)
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+    RewriteRule ^robots\.txt$ robots.php [L]
+
+    RewriteRule ^(config|includes|database)/ - [F,L]
+    RewriteRule ^admin/includes/ - [F,L]
+
+    # Support clean extensionless URLs (e.g. /shop -> shop.php)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}\.php -f
+    RewriteRule ^([^\.]+)$ $1.php [NC,L]
+</IfModule>
+
+# Block direct access to SQL, log, env, and markdown files
+<FilesMatch "\.(sql|log|env|md|ini|sh|bak)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Custom Error Pages (preserve genuine HTTP 403 for blocked directories and genuine HTTP 404 for missing pages)
+ErrorDocument 404 /404.php
+
+# Hide PHP errors in production (InfinityFree safe)
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+</IfModule>
+
+# GZIP Compression for text assets (InfinityFree safe)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain text/html text/xml text/css text/javascript application/javascript application/x-javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# Browser Caching for Static Media, Stylesheets & Scripts (dynamic PHP remains uncached)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/gif "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType image/x-icon "access plus 30 days"
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType text/javascript "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType font/woff2 "access plus 30 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+    <FilesMatch "\.(jpe?g|png|webp|gif|svg|ico|woff2)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>
+

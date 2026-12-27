@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="RATNAMAHAL Royal Jewellery House Monogram">
+  <defs>
+    <linearGradient id="rmBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B1323"/>
+      <stop offset="55%" stop-color="#3E0B16"/>
+      <stop offset="100%" stop-color="#22080E"/>
+    </linearGradient>
+    <linearGradient id="rmGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6E1A8"/>
+      <stop offset="48%" stop-color="#DFB864"/>
+      <stop offset="100%" stop-color="#B9892C"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" rx="76" fill="url(#rmBg)"/>
+  <rect x="26" y="26" width="460" height="460" rx="56" fill="none" stroke="url(#rmGold)" stroke-width="14"/>
+  <!-- Royal Diamond Crest -->
+  <polygon points="256,68 286,104 256,136 226,104" fill="url(#rmGold)"/>
+  <polygon points="196,98 214,114 196,128 178,114" fill="url(#rmGold)" opacity="0.88"/>
+  <polygon points="316,98 334,114 316,128 298,114" fill="url(#rmGold)" opacity="0.88"/>
+  <!-- Bold High-Contrast Serif R Monogram (legible at 48px) -->
+  <path d="M158 164 H276 C334 164 368 194 368 242 C368 278 346 306 308 317 L374 416 H314 L256 326 H214 V416 H158 Z M214 208 V282 H270 C298 282 314 268 314 245 C314 222 298 208 270 208 Z" fill="url(#rmGold)"/>
+</svg>

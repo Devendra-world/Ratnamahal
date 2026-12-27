@@ -1,0 +1,30 @@
+# RatnaMahal Jewellery — Serve Production PHP Application from public_html/
+DirectoryIndex index.php index.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Protect source, dependency, configuration, database, and staging deployment files
+    RewriteRule ^(src|node_modules|config|includes|database|dist|htdocs-ready)/ - [F,L]
+    RewriteRule ^package(-lock)?\.json$ - [F,L]
+    RewriteRule ^(tsconfig\.json|vite\.config\.ts|metadata\.json|bun\.lock|\.env.*)$ - [F,L]
+
+    # Route root and /admin cleanly into the PHP application
+    RewriteRule ^$ public_html/index.php [L]
+    RewriteRule ^admin/?$ public_html/admin/index.php [L]
+
+    # Internally route all remaining requests into public_html/
+    RewriteCond %{REQUEST_URI} !^/public_html/
+    RewriteRule ^(.*)$ public_html/$1 [L]
+</IfModule>
+
+<FilesMatch "\.(sql|log|env|md|ini|sh|bak|json|lock|ts|tsx)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

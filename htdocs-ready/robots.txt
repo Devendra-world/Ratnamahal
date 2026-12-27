@@ -1,0 +1,43 @@
+# RatnaMahal Jewellery — Search Engine Crawling Policy
+# Allows indexing of public jewellery collections, products, and business info.
+# Blocks crawling of private account, checkout, authentication, and admin areas.
+
+User-agent: *
+Allow: /
+Allow: /favicon.ico
+Allow: /assets/
+Allow: /uploads/
+Disallow: /admin/
+Disallow: /actions/
+Disallow: /config/
+Disallow: /includes/
+Disallow: /database/
+Disallow: /login.php
+Disallow: /login
+Disallow: /register.php
+Disallow: /register
+Disallow: /forgot-password.php
+Disallow: /forgot-password
+Disallow: /account.php
+Disallow: /account
+Disallow: /cart.php
+Disallow: /cart
+Disallow: /checkout.php
+Disallow: /checkout
+Disallow: /orders.php
+Disallow: /orders
+Disallow: /order-detail.php
+Disallow: /order-detail
+Disallow: /wishlist.php
+Disallow: /wishlist
+Disallow: /search.php
+Disallow: /search
+
+User-agent: Googlebot-Image
+Allow: /favicon.ico
+Allow: /assets/
+Allow: /uploads/
+
+# Dynamic robots.php (served via .htaccess) emits the active Site Settings URL;
+# static fallback below points to the live HTTPS sitemap:
+Sitemap: https://ratnamahal.site.je/sitemap.xml

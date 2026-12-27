@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #C89B3C #F3ECE1;
+  }
+
+  body {
+    background-color: #FAF7F2;
+    color: #1F1613;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F3ECE1;
+  border-left: 1px solid rgba(200, 155, 60, 0.22);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #D5AA4D 0%, #B6872C 55%, #8F651C 100%);
+  border-radius: 9999px;
+  border: 2px solid #F3ECE1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #6B1628 0%, #4A0E1B 100%);
+  border-color: #FAF7F2;
+}
+
+::-webkit-scrollbar-corner {
+  background: #F3ECE1;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ad-3d-stage {
+  perspective: 1200px;
+}
+
+.ad-3d-frame {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

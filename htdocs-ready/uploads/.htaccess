@@ -1,0 +1,11 @@
+# Prevent direct web access or execution of script, markup, and SVG files inside uploaded media folders
+# InfinityFree compatible (omits restricted Options -ExecCGI and php_flag directives that cause HTTP 500 on images)
+<FilesMatch "\.(php|php3|php4|php5|php7|php8|phtml|phar|inc|pl|py|jsp|asp|aspx|htm|html|xhtml|shtml|svg|svgz|xml|js|mjs|sh|cgi|fcgi)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
